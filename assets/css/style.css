@@ -1,0 +1,531 @@
+/* --- Глобальні налаштування (Змінні) --- */
+:root {
+    --bg-dark: #10180D; /* Основний темно-зелений/чорний фон */
+    --accent-green: #196C28; /* Яскраво-зелений для акцентів і кнопок */
+    --text-main: #ffffff;
+    --text-muted: #aaaaaa;
+    /* Основний шрифт сайту */
+    --font-family-main: 'Satoshi', sans-serif;
+    --font-family-accent: 'Abril Fatface', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-family-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto; 
+    padding: 0 20px;
+}
+
+.btn-primary {
+    background-color: var(--accent-green);
+    color: #4EFB6D;
+    border: none;
+    padding: 15px 40px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0d8f36;
+}
+
+/* ========================================= */
+/* БЛОК 1: HERO SECTION + HEADER */
+/* ========================================= */
+.hero-section {
+    min-height: 100vh; /* Висота на весь екран */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Шапка (Header) */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 5%;
+}
+
+.logo {
+    font-family: var(--font-family-accent);
+    font-size: 32px; /* Трохи більший розмір */
+    color: var(--accent-green); 
+}
+
+.nav {
+    display: flex;
+    gap: 30px;
+}
+
+.nav a {
+    color: var(--text-main); 
+    font-size: 18px; /* Розмір тексту меню */
+    text-decoration: none;
+}
+
+.header-icons {
+    display: flex;
+    gap: 20px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* Контент головного екрана (Hero) */
+.hero-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.hero-content {
+    max-width: 50%;
+}
+
+.hero-content h1 {
+    font-size: 60px; 
+    font-weight: 300; 
+    color: var(--text-main); 
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+.hero-content h1 .accent {
+    color: var(--accent-green); 
+    font-weight: 400; 
+}
+
+.hero-content p {
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 400px;
+    margin-bottom: 40px;
+}
+
+.hero-image {
+    width: 50%;
+    display: flex;
+    justify-content: flex-end; /* Вирівнювання зображення вправо */
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    max-height: 700px; /* Обмежуємо висоту */
+    border-radius: 20px; 
+}
+
+
+/* ========================================= */
+/* БЛОК 2: ПРО НАС*/
+/* ========================================= */
+.values-section {
+    padding: 180px 0;
+    text-align: center;
+    background-color: var(--bg-dark);
+    /* Підключаємо фонове зображення з затемненням */
+    background-image: linear-gradient(rgba(16, 24, 13, 0.9), rgba(16, 24, 13, 0.95)),
+                      url('../images/values-bg.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Паралакс-ефект */
+}
+
+.values-container {
+    display: flex;
+    justify-content: center;
+}
+
+.values-content {
+    max-width: 800px; /* Обмежуємо ширину тексту */
+}
+
+.values-title {
+    /* ВИПРАВЛЕНО: Шрифт Satoshi і Зелений колір */
+    font-family: var(--font-family-main);
+    font-size: 48px;
+    font-weight: 300; /* Тонкий шрифт, як на макеті */
+    color: var(--accent-green); /* ЗЕЛЕНИЙ КОЛІР */
+    margin-bottom: 40px;
+    line-height: 1.2;
+}
+
+.values-text p {
+    /* Шрифт успадковано (Satoshi) */
+    color: var(--text-muted);
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    text-align: center; /* ЦЕНТРУЄМО АБЗАЦИ */
+}
+
+.values-text p:last-child {
+    margin-bottom: 0; 
+}
+
+/* ========================================= */
+/* БЛОК 3: ТОВАРИ (Каталог) */
+/* ========================================= */
+.products-section {
+    padding-top: 80px;
+    padding-bottom: 20px; /* Було 80, зробили 20 (зменшили відступ знизу) */
+    background-color: #10180D; 
+    position: relative; 
+    z-index: 10;        
+}
+
+/* Загальний стиль для заголовків секцій (можеш використовувати і на інших сторінках) */
+.section-title {
+    font-family: var(--font-family-main);
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--accent-green);
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+/* Сітка для карток */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 колонки однакової ширини */
+    gap: 30px; /* Відстань між картками */
+}
+
+/* Сама картка товару */
+.product-card {
+    background-color: #1A2216; /* Колір фону картки - трохи світліший за основний фон */
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease; /* Плавна анімація */
+}
+
+/* Ефект при наведенні мишкою (картка трохи підіймається) */
+.product-card:hover {
+    transform: translateY(-10px); 
+}
+
+/* Заглушка для фотографій (однотонні квадрати) */
+.product-image-placeholder {
+    width: 100%;
+    height: 250px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* Клас для справжніх картинок (на майбутнє) */
+.product-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover; /* Або contain, якщо хочеш щоб фото повністю влазило */
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.product-name {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.product-price {
+    font-size: 16px;
+}
+
+.product-price .price {
+    color: var(--accent-green);
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.product-price .weight {
+    color: var(--text-main);
+}
+
+.product-img {
+    width: 100%;          /* Картинка займає 100% ширини картки, не більше */
+    height: 250px;        /* Фіксована висота, щоб всі картки були рівними */
+    object-fit: contain;   /* Картинка красиво обрізається, щоб заповнити квадрат */
+    border-radius: 10px;  /* Закруглені кути */
+    margin-bottom: 20px;
+}
+/* ========================================= */
+/* БЛОК 4: НАША СВІЖА ЗЕЛЕНЬ */
+/* ========================================= */
+.fresh-greens-section {
+    padding: 60px 0;
+    padding-bottom: 20px;
+    background-color: var(--bg-dark); /* Продовжуємо темний фон */
+}
+
+/* Сітка на 3 колонки */
+.greens-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 однакові колонки */
+    gap: 50px; /* Трохи більша відстань між елементами, бо їх менше */
+    align-items: end; /* Вирівнюємо всі елементи по нижньому краю, щоб текст був на одному рівні */
+}
+
+/* Кожен окремий елемент */
+.green-item {
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+/* Легенька анімація при наведенні, як і в товарах */
+.green-item:hover {
+    transform: translateY(-8px);
+}
+
+/* Стилі для самих картинок */
+.green-item img {
+    width: 200%;
+    max-width: 450px; /* Обмежуємо ширину, щоб вони не були гігантськими */
+    height: 350px;
+    object-fit: contain; /* Щоб фото не обрізалося */
+    margin: 0 auto 20px auto; /* Центруємо фото і робимо відступ знизу */
+    display: block; /* Потрібно для правильного центрування через margin: 0 auto */
+}
+
+/* Назви зелені */
+.green-item h3 {
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--text-muted); /* Трохи приглушений колір тексту, як на макеті */
+}
+/* ========================================= */
+/* БЛОК 5: БЛОГ ТА НАВЧАННЯ */
+/* ========================================= */
+.blog-section {
+    padding: 80px 0 120px 0; /* Великий відступ знизу */
+    background-color: var(--bg-dark);
+}
+
+/* Сітка на 3 колонки */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px; /* Відстань між статтями */
+}
+
+/* Картка статті */
+.blog-card {
+    display: flex;
+    flex-direction: column; /* Вишиковуємо елементи в колонку (зверху вниз) */
+    align-items: flex-start; /* Вирівнюємо весь текст і кнопку по лівому краю */
+}
+
+/* Фотографія статті */
+.blog-img {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* МАГІЯ! Робить будь-яку картинку ідеально квадратною */
+    object-fit: cover; /* Красиво заповнює квадрат, щоб не було сплющень */
+    margin-bottom: 25px;
+}
+
+/* Заголовок статті */
+.blog-title {
+    font-size: 22px;
+    font-weight: bold; /* Жирний шрифт */
+    color: var(--text-main);
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+/* Короткий опис */
+.blog-excerpt {
+    font-size: 16px;
+    color: var(--text-muted); /* Сіруватий колір */
+    line-height: 1.6;
+    margin-bottom: 30px;
+    flex-grow: 1; /* Розтягує текст так, щоб кнопки "Читати далі" завжди були рівно на одному рівні знизу! */
+}
+
+/* Кнопка "Читати далі" (з прозорим фоном і рамкою) */
+.btn-outline {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--text-main); /* Білий текст */
+    border: 1px solid var(--text-muted); /* Тонка сіра рамка */
+    padding: 10px 25px;
+    font-size: 14px;
+    text-decoration: none; /* Прибираємо підкреслення посилання */
+    border-radius: 20px; /* Заокруглені кути */
+    transition: all 0.3s ease;
+}
+
+/* Ефект при наведенні мишки на кнопку */
+.btn-outline:hover {
+    background-color: var(--text-main); /* Стає білою */
+    color: var(--bg-dark); /* Текст стає темним */
+    border-color: var(--text-main);
+}
+/* ========================================= */
+/* ФУТЕР */
+/* ========================================= */
+.footer-section {
+    padding: 80px 0 30px 0;
+    /* Той самий красивий м'який градієнт! Радіальний, світліший по центру зверху */
+    background: radial-gradient(circle at center top, #1c2b16 0%, #10180D 80%);
+    border-top: 1px solid #1a2614; /* Ледь помітна лінія відділення зверху */
+}
+
+/* Сітка футера: перша колонка велика, інші 4 - рівні між собою */
+.footer-top {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+/* Логотип у футері */
+.footer-logo {
+    font-family: var(--font-family-accent);
+    font-size: 32px;
+    color: var(--accent-green);
+    margin-bottom: 30px;
+}
+
+.footer-heading {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.footer-text {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Форма підписки */
+.newsletter-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.newsletter-form input {
+    background-color: #172013;
+    border: 1px solid #2a3a23;
+    color: var(--text-main);
+    padding: 12px 15px;
+    border-radius: 8px;
+    flex-grow: 1; /* Поле вводу займає весь доступний простір */
+    font-family: var(--font-family-main);
+    outline: none;
+}
+
+.newsletter-form input::placeholder {
+    color: #555;
+}
+
+.newsletter-form input:focus {
+    border-color: var(--accent-green);
+}
+
+.btn-subscribe {
+    background-color: #20C950; /* Яскраво-зелений, як на макеті */
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: var(--font-family-main);
+    transition: background-color 0.3s;
+}
+
+.btn-subscribe:hover {
+    background-color: #1aa341;
+}
+
+/* Соціальні мережі */
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.3s;
+}
+
+.social-icon:hover {
+    transform: translateY(-3px); /* Підстрибують при наведенні */
+}
+
+/* Кольори соцмереж */
+.tw { background-color: #1DA1F2; }
+.fb { background-color: #4267B2; }
+.in { background-color: #0077b5; }
+.ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+
+/* Колонки з посиланнями */
+.footer-title {
+    color: var(--text-main);
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.footer-links-col ul {
+    list-style: none; /* Прибираємо крапочки */
+    padding: 0;
+}
+
+.footer-links-col li {
+    margin-bottom: 12px;
+}
+
+.footer-links-col a, .contact-info li {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: color 0.3s;
+}
+
+.footer-links-col a:hover {
+    color: var(--accent-green);
+}
+
+/* Нижня лінія і копірайт */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.05); /* Дуже прозора тонка лінія */
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #666;
+    font-size: 12px;
+}
